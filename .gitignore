@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+sandbox-data/
+scratch/
+*.tmp.*
+.brain/telemetry/handoffs/
+.brain/telemetry/*.json
+.brain/telemetry/*.md
+.brain/telemetry/*.lock
+.brain/telemetry/*.tmp
+.brain/plans/[0-9]*.md

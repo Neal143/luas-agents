@@ -1,0 +1,46 @@
+{
+  "plan-approval-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"./scripts/plan-approval-gate.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "framework-telemetry": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node \"./scripts/pre-invocation-check.mjs\"",
+        "timeout": 15
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"./scripts/stop-telemetry-trigger.mjs\"",
+        "timeout": 15
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "exit_plan_mode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"./scripts/pre-invocation-check.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "frameworkVersion": "3.9.87",
+  "topology": "A",
+  "productDir": "lua-agents",
+  "productScope": "internal",
+  "engagementCadence": "utility",
+  "modules": [
+    "core",
+    "mod-workflow"
+  ],
+  "partition1Paths": [
+    "lua-agents"
+  ],
+  "partition2Paths": [
+    "sandbox-data"
+  ],
+  "invariants": {
+    "maxLines": 800,
+    "pathAliases": {},
+    "boundaries": [],
+    "forbidPatterns": []
+  },
+  "verifyCommands": {},
+  "updatedAt": "05/12/2026 17:05 (GMT+7)"
+}
